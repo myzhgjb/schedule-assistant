@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日程安排助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#6366f1;--accent-dark:#6366f1;--accent-soft:#6366f118}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🗓️</div>
+    <div><h1>日程安排助手<span class="beta">演示 Demo</span></h1>
+      <p>找时间、订会议室、发通知，一句话搞定</p></div>
+  </div>
+  <div class="badges"><span class="badge">行政办公</span>
+    <span class="badge alt">智能体构建</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">今日安排会议</div>
+        <div class="kpi-value">68 场</div><div class="kpi-change">+12</div></div>
+      <div class="kpi"><div class="kpi-label">时间协调耗时</div>
+        <div class="kpi-value">1.2 min</div><div class="kpi-change">原 25 min</div></div>
+      <div class="kpi"><div class="kpi-label">会议室冲突</div>
+        <div class="kpi-value">0 次</div><div class="kpi-change">↓ 100%</div></div>
+      <div class="kpi"><div class="kpi-label">准时开始率</div>
+        <div class="kpi-value">94.6%</div><div class="kpi-change">+12%</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>会议</th><th>时间</th><th>参会人</th><th>会议室</th></tr></thead><tbody>
+        <tr><td>产品评审会</td><td>周二 14:00</td><td>8</td><td>3F-302</td></tr>
+        <tr><td>技术周会</td><td>周一 10:00</td><td>12</td><td>5F-501</td></tr>
+        <tr><td>需求澄清</td><td>周三 09:30</td><td>4</td><td>3F-305</td></tr>
+        <tr><td>一对一</td><td>周四 15:00</td><td>2</td><td>2F-201</td></tr>
+        <tr><td>月度复盘</td><td>周五 16:00</td><td>18</td><td>报告厅</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">空闲计算</span>
+        <span class="cap">会议室匹配</span>
+        <span class="cap">冲突处理</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        日程安排助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="会议管理制度.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">会议管理制度.pdf</div>
+          <div class="doc-meta"><span>86 片段</span><span>2026-07-15</span></div></div>
+        <div class="doc" data-name="会议室使用规范.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">会议室使用规范.docx</div>
+          <div class="doc-meta"><span>64 片段</span><span>2026-09-01</span></div></div>
+        <div class="doc" data-name="参会人偏好档案.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">参会人偏好档案.xlsx</div>
+          <div class="doc-meta"><span>486 片段</span><span>2026-11-20</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>日程安排助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "日程安排助手",
+  "chats": [
+    [
+      "帮我约下周和产品评审会，8 个人都要到",
+      "已找到 3 个候选时段：① 周二 14:00-16:00（8 人全空，3 楼会议室可用）；② 周三 10:00-12:00（7 人空，张总有冲突）；③ 周四 15:00-17:00（8 人全空，会议室已满）。推荐①，已生成邀请待发送。",
+      "日历系统 · 会议室管理系统"
+    ],
+    [
+      "把周会改到周五下午",
+      "周五 15:00-16:00 原有一对一（李某某），需冲突处理。建议：① 改到周五 16:00-17:00（全员空闲）；② 或将一对一改到周四。请选择，我会自动发送变更通知并更新日历。",
+      "日历冲突检测 · 参会人偏好"
+    ],
+    [
+      "今天下午有空吗？",
+      "今天 14:00-15:00 有一对一（王某某），15:00-16:30 产品评审会，16:30 后空闲。建议 16:30-18:00 可安排 1.5 小时深度工作。另外您明天上午 09:00 前有 45 分钟缓冲。",
+      "个人日历 · 专注时间推荐"
+    ]
+  ],
+  "steps": [
+    [
+      "需求解析",
+      "完成",
+      "参会人/时长/议题"
+    ],
+    [
+      "空闲计算",
+      "完成",
+      "8 人日历交叉"
+    ],
+    [
+      "会议室匹配",
+      "完成",
+      "容量/设备/位置"
+    ],
+    [
+      "邀请生成",
+      "完成",
+      "含议程与材料链接"
+    ],
+    [
+      "通知发送",
+      "待确认",
+      "确认后发送日历邀请"
+    ]
+  ],
+  "features": [
+    "空闲计算",
+    "会议室匹配",
+    "冲突处理"
+  ],
+  "domain": "行政办公"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
